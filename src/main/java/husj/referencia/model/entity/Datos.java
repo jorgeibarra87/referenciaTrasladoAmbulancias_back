@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "ref_datos", schema = "public")
@@ -21,7 +22,7 @@ public class Datos {
     private LocalDate fechaComentario;
 
     @Column(name = "fecha")
-    private LocalDate fecha;
+    private LocalDateTime fecha;
 
     @Column(name = "nombres")
     private String nombres;
@@ -48,55 +49,55 @@ public class Datos {
     @Column(name = "medico_sol_remi")
     private String medicoSolicitanteRemision;
 
-    @Column(name = "especialidad_sol_remi")
+    @Column(name = "especialidad_sol_remi", columnDefinition = "TEXT")
     private String especialidadSolicitanteRemision;
 
-    @Column(name = "diagnostico_remi")
+    @Column(name = "diagnostico_remi", columnDefinition = "TEXT")
     private String diagnosticoRemision;
 
-    @Column(name = "nombre_per_reci_comen")
+    @Column(name = "nombre_per_reci_comen", columnDefinition = "TEXT")
     private String nombrePersonaRecibeComentario;
 
     @Column(name = "observaciones", columnDefinition = "TEXT")
     private String observaciones;
 
-    @Column(name = "fc")
+    @Column(name = "fc", columnDefinition = "TEXT")
     private String fc;
 
-    @Column(name = "fr")
+    @Column(name = "fr", columnDefinition = "TEXT")
     private String fr;
 
-    @Column(name = "ta")
+    @Column(name = "ta", columnDefinition = "TEXT")
     private String ta;
 
-    @Column(name = "temperatura")
+    @Column(name = "temperatura", columnDefinition = "TEXT")
     private String temperatura;
 
-    @Column(name = "sodos")
+    @Column(name = "sodos", columnDefinition = "TEXT")
     private String sodos;
 
-    @Column(name = "glasgow")
+    @Column(name = "glasgow", columnDefinition = "TEXT")
     private String glasgow;
 
-    @Column(name = "escala_dolor_visual")
+    @Column(name = "escala_dolor_visual", columnDefinition = "TEXT")
     private String escalaDolorVisual;
 
-    @Column(name = "requiere_aislamiento")
-    private Boolean requiereAislamiento;
+    @Column(name = "requiere_aislamiento", columnDefinition = "TEXT")
+    private Integer requiereAislamiento;
 
-    @Column(name = "enviada_urg_vital")
-    private Boolean enviadaUrgenciaVital;
+    @Column(name = "enviada_urg_vital", columnDefinition = "TEXT")
+    private Integer enviadaUrgenciaVital;
 
-    @Column(name = "causa_remi_nivel_iii")
-    private String causaRemisionNivelIII;
+    @Column(name = "causa_remi_nivel_lll", columnDefinition = "TEXT")
+    private String causaRemisionNivelLLL;
 
-    @Column(name = "estado")
+    @Column(name = "estado", columnDefinition = "TEXT")
     private String estado;
 
-    @Column(name = "causa_rechazo")
+    @Column(name = "causa_rechazo", columnDefinition = "TEXT")
     private String causaRechazo;
 
-    @Column(name = "nom_med_reg_decision")
+    @Column(name = "nom_med_reg_decision", columnDefinition = "TEXT")
     private String nombreMedicoRegistraDecision;
 
 }

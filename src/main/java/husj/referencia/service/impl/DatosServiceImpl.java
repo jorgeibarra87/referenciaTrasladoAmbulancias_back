@@ -11,8 +11,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class DatosServiceImpl implements DatosService {
@@ -36,10 +38,34 @@ public class DatosServiceImpl implements DatosService {
                 .map(datos -> modelMapper.map(datos, DatosDTO.class));
     }
 
+//    @Override
+//    public Page<DatosDTO> listarDatosPorRangoFechaPaginado(LocalDate fechaInicio, LocalDate fechaFin, int page, int size) {
+//        Pageable pageable = PageRequest.of(page, size);
+//        return datosRepository.findByFechaBetween(fechaInicio, fechaFin, pageable)
+//                .map(datos -> modelMapper.map(datos, DatosDTO.class));
+//    }
+
+    @Override
+    public List<DatosDTO> listarDatosPorRangoFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin) {
+        List<Datos> datos = datosRepository.findByFechaBetween(fechaInicio, fechaFin);
+        return datos.stream()
+                .map(dato -> modelMapper.map(dato, DatosDTO.class))
+                .collect(Collectors.toList());
+    }
+
     @Override
     public Optional<DatosDTO> buscarPorId(Long id) {
         return datosRepository.findById(id)
                 .map(datos -> modelMapper.map(datos, DatosDTO.class));
+    }
+
+    //método para buscar por documento
+    @Override
+    public List<DatosDTO> buscarPorDocumento(String documento) {
+        List<Datos> datos = datosRepository.findByIdentificacion(documento);
+        return datos.stream()
+                .map(dato -> modelMapper.map(dato, DatosDTO.class))
+                .collect(Collectors.toList());
     }
 
     @Override
