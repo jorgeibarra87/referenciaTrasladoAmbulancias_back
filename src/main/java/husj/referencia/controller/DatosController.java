@@ -78,19 +78,4 @@ public class DatosController {
     public DatosDTO crear(@RequestBody DatosDTO datos) {
         return datosService.guardar(datos);
     }
-
-    // Actualizar
-    @Operation(summary = "Actualizar Datos por id", description = "Actualiza los datos por el parámetro id.",
-            tags={"Datos"})
-    @PutMapping("/{id}")
-    public DatosDTO actualizar(@PathVariable Long id, @RequestBody DatosDTO datos) {
-        datos.setId(id);
-        return datosService.guardar(datos);
-    }
-
-    // Eliminar
-//    @DeleteMapping("/{id}")
-//    public void eliminar(@PathVariable Long id) {
-//        datosService.eliminar(id);
-//    }
 }
