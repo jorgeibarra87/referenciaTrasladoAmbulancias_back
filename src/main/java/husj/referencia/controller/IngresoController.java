@@ -3,12 +3,14 @@ package husj.referencia.controller;
 import husj.referencia.model.dto.IngresoDTO;
 import husj.referencia.service.IngresoService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
 
+@SecurityRequirement(name = "Bearer Authentication")
 @RestController
 @RequestMapping("/ingresos")
 @Tag(name = "Ingresos", description = "Operaciones para realizar consultas de información de Ingresos en referencia")

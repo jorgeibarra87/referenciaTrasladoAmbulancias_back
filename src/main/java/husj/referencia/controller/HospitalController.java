@@ -3,12 +3,14 @@ package husj.referencia.controller;
 import husj.referencia.model.dto.HospitalDTO;
 import husj.referencia.service.HospitalService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
 
+@SecurityRequirement(name = "Bearer Authentication")
 @RestController
 @RequestMapping("/hospitales")
 @Tag(name = "Hospitales", description = "Operaciones para realizar consultas de información de hospitales en referencia")
