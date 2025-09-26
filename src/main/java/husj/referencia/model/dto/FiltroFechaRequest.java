@@ -6,11 +6,9 @@ import java.time.LocalDateTime;
 
 public class FiltroFechaRequest {
     @NotNull(message = "La fecha de inicio es requerida")
-    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDateTime fechaInicio;
 
     @NotNull(message = "La fecha de fin es requerida")
-    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDateTime fechaFin;
 
     // Constructores
