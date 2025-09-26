@@ -8,6 +8,7 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "ref_datos", schema = "public")
@@ -124,5 +125,9 @@ public class Datos {
     @NotEmpty
     @Column(name = "nom_med_reg_decision", columnDefinition = "TEXT")
     private String nombreMedicoRegistraDecision;
+
+    //relación con ingresos
+    @OneToMany(mappedBy = "datos", fetch = FetchType.LAZY)
+    private List<Ingreso> ingresos;
 
 }

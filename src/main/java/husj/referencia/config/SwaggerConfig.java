@@ -17,17 +17,17 @@ import org.springframework.context.annotation.Configuration;
                         url = "https://hospitalsanjose.gov.co/",
                         email = "jorgeibarra87@gmail.com"
                 )
-        ),
-        servers = {
+        )
+//        servers = {
 //                @Server(
 //                        description = "Servidor de Producción",
 //                        url = "http://192.168.22.148:8080"
 //                ),
-                @Server(
-                        description = "Servidor Desarrollo",
-                        url = "http://localhost:8080"
-                )
-        }
+//                @Server(
+//                        description = "Servidor Desarrollo",
+//                        url = "http://localhost:8080"
+//                )
+//        }
 )
 
 public class SwaggerConfig {

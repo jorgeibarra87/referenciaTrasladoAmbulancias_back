@@ -5,13 +5,14 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
 public class DatosDTO {
     private Long id;
-    private LocalDate fechaComentario;
-    private LocalDateTime fecha;
+//    private LocalDate fechaComentario;
+//    private LocalDateTime fecha;
     private String nombres;
     private String apellidos;
     private String identificacion;
@@ -37,4 +38,5 @@ public class DatosDTO {
     private Integer estado;
     private String causaRechazo;
     private String nombreMedicoRegistraDecision;
+    private List<IngresoDTO> ingresos;
 }

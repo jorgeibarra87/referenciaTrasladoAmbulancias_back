@@ -11,6 +11,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -32,6 +34,7 @@ public class DatosServiceImpl implements DatosService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<DatosDTO> listarDatos(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         return datosRepository.findAll(pageable)
@@ -46,6 +49,7 @@ public class DatosServiceImpl implements DatosService {
 //    }
 
     @Override
+    @Transactional(readOnly = true)
     public List<DatosDTO> listarDatosPorRangoFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin) {
         List<Datos> datos = datosRepository.findByFechaBetween(fechaInicio, fechaFin);
         return datos.stream()
