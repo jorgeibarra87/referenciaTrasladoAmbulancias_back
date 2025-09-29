@@ -14,6 +14,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -34,32 +36,48 @@ public class DatosController {
         return datosService.listarDatos(page, size);
     }
     // endpoint para filtrar por rango de fechas
-    @Operation(summary = "Obtener Datos filtrados", description = "Devuelve una lista de datos de los pacientes de referencia filtrados en un rango de fechas) .",
-            tags={"Datos"})
+    @Operation(
+            summary = "Obtener Datos filtrados",
+            description = "Devuelve una lista de datos de los pacientes de referencia filtrados en un rango de fechas.",
+            tags = {"Datos"}
+    )
     @GetMapping("/filtro-fecha")
-    public ResponseEntity<List<DatosResDTO>> filtrarPorFecha(@Valid @RequestBody FiltroFechaRequest filtro) {
-        if (filtro.getFechaInicio().isAfter(filtro.getFechaFin())) {
+    public ResponseEntity<List<DatosResDTO>> filtrarPorFecha(
+            @RequestParam LocalDateTime fechaInicio,
+            @RequestParam LocalDateTime fechaFin) {
+
+        if (fechaInicio.isAfter(fechaFin)) {
             return ResponseEntity.badRequest().build();
         }
-        List<DatosResDTO> resultado = datosService.listarDatosPorRangoFecha(filtro.getFechaInicio(),filtro.getFechaFin());
 
+        List<DatosResDTO> resultado = datosService.listarDatosPorRangoFecha(fechaInicio, fechaFin);
         return ResponseEntity.ok(resultado);
     }
 
     // Buscar por ID
-    @Operation(summary = "Obtener Datos por id", description = "Devuelve el dato por el parámetro id.",
-            tags={"Datos"})
+    @Operation(
+            summary = "Obtener Datos por id",
+            description = "Devuelve el dato por el parámetro id.",
+            tags = {"Datos"}
+    )
     @GetMapping("/{id}")
-    public Optional<DatosResDTO> obtenerPorId(@PathVariable Long id) {
-        return datosService.buscarPorId(id);
+    public ResponseEntity<DatosResDTO> obtenerPorId(@PathVariable Long id) {
+        return datosService.buscarPorId(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     //endpoint GET para buscar por documento
-    @Operation(summary = "Obtener Datos por documento", description = "Devuelve una lista de datos de los pacientes de referencia filtrados por documento.",
-            tags={"Datos"})
+    @Operation(
+            summary = "Obtener Datos por documento",
+            description = "Devuelve una lista de datos de los pacientes de referencia filtrados por documento.",
+            tags = {"Datos"}
+    )
     @GetMapping("/por-documento")
-    public ResponseEntity<List<DatosResDTO>> buscarPorDocumento(@Valid @RequestBody FiltroDocumentoRequest filtro) {
-        List<DatosResDTO> resultado = datosService.buscarPorDocumento(filtro.getDocumento());
+    public ResponseEntity<List<DatosResDTO>> buscarPorDocumento(
+            @RequestParam("documento") String documento) {
+
+        List<DatosResDTO> resultado = datosService.buscarPorDocumento(documento);
         return ResponseEntity.ok(resultado);
     }
 
