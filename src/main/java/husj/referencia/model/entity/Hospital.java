@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "ref_hospitales", schema = "public")
+@Table(name = "ref_hospitales")
 @Getter
 @Setter
 public class Hospital {

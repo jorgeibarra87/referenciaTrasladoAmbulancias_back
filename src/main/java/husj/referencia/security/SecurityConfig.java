@@ -22,8 +22,8 @@ import org.springframework.web.cors.CorsConfiguration;
 
 import java.util.List;
 
-@Configuration
 @EnableWebSecurity
+@Configuration
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -36,14 +36,14 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity
                 .csrf(csrf -> csrf.disable())
-                .httpBasic(Customizer.withDefaults())
+                .httpBasic(httpBasic -> httpBasic.disable()) // <-- Deshabilita la autenticación Basic
+                .formLogin(formLogin -> formLogin.disable()) // <-- Deshabilita la autenticación de formulario
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorizeRequests -> {
                             authorizeRequests.requestMatchers(AUTH_WHITLIST).permitAll();
-                            authorizeRequests.anyRequest().permitAll();
+                            authorizeRequests.anyRequest().authenticated();
                         }
                 )
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
@@ -60,4 +60,5 @@ public class SecurityConfig {
     public UserDetailsService userDetailsService() {
         return username -> null; // Esto desactiva el UserDetailsService por defecto
     }
+
 }

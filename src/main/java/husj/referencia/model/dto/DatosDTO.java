@@ -16,7 +16,7 @@ public class DatosDTO {
     private Integer edad;
     private String sexo;
     private String entidadSocial;
-    private Long idHospital; // relación con Hospital
+    private Long hospital_id;
     private String medicoSolicitanteRemision;
     private String especialidadSolicitanteRemision;
     private String diagnosticoRemision;

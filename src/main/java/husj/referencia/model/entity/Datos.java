@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "ref_datos", schema = "public")
+@Table(name = "ref_datos")
 @Getter
 @Setter
 public class Datos {
@@ -20,114 +20,67 @@ public class Datos {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_ref_datos")
     private Long id;
-
     @Column(name = "fecha_comentario")
     private LocalDate fechaComentario;
-
-    @Column(name = "fecha")
+    @Column(nullable = false)
     private LocalDateTime fecha;
-
-    @NotEmpty
-    @Column(name = "nombres")
+    @Column(nullable = false)
     private String nombres;
-
-    @NotEmpty
-    @Column(name = "apellidos")
+    @Column(nullable = false)
     private String apellidos;
-
-    @NotEmpty
-    @Column(name = "identificacion")
+    @Column(nullable = false)
     private String identificacion;
-
-    @NotNull
-    @Column(name = "edad")
+    @Column(nullable = false)
     private Integer edad;
-
-    @NotEmpty
-    @Column(name = "sexo")
+    @Column(nullable = false)
     private String sexo;
-
-    @NotEmpty
-    @Column(name = "entidad_social")
+    @Column(name = "entidad_social", nullable = false)
     private String entidadSocial;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_hospital")
     private Hospital hospital;
-
-    @NotEmpty
-    @Column(name = "medico_sol_remi")
+    @Column(name = "medico_sol_remi", nullable = false)
     private String medicoSolicitanteRemision;
-
-    @NotEmpty
-    @Column(name = "especialidad_sol_remi", columnDefinition = "TEXT")
+    @Column(name = "especialidad_sol_remi", columnDefinition = "TEXT", nullable = false)
     private String especialidadSolicitanteRemision;
-
-    @NotEmpty
-    @Column(name = "diagnostico_remi", columnDefinition = "TEXT")
+    @Column(name = "diagnostico_remi", columnDefinition = "TEXT", nullable = false)
     private String diagnosticoRemision;
-
-    @NotEmpty
-    @Column(name = "nombre_per_reci_comen", columnDefinition = "TEXT")
+    @Column(name = "nombre_per_reci_comen", columnDefinition = "TEXT", nullable = false)
     private String nombrePersonaRecibeComentario;
-
-    @NotEmpty
-    @Column(name = "observaciones", columnDefinition = "TEXT")
+    @Column(name = "observaciones", columnDefinition = "TEXT", nullable = false)
     private String observaciones;
-
-    @NotEmpty
-    @Column(name = "fc", columnDefinition = "TEXT")
+    @Column(name = "fc", columnDefinition = "TEXT", nullable = false)
     private String fc;
-
-    @NotEmpty
-    @Column(name = "fr", columnDefinition = "TEXT")
+    @Column(name = "fr", columnDefinition = "TEXT", nullable = false)
     private String fr;
-
-    @NotEmpty
-    @Column(name = "ta", columnDefinition = "TEXT")
+    @Column(name = "ta", columnDefinition = "TEXT", nullable = false)
     private String ta;
-
-    @NotEmpty
-    @Column(name = "temperatura", columnDefinition = "TEXT")
+    @Column(name = "temperatura", columnDefinition = "TEXT", nullable = false)
     private String temperatura;
-
-    @NotEmpty
-    @Column(name = "sodos", columnDefinition = "TEXT")
+    @Column(name = "sodos", columnDefinition = "TEXT", nullable = false)
     private String sodos;
-
-    @NotEmpty
-    @Column(name = "glasgow", columnDefinition = "TEXT")
+    @Column(name = "glasgow", columnDefinition = "TEXT", nullable = false)
     private String glasgow;
-
-    @NotNull
-    @Column(name = "escala_dolor_visual", columnDefinition = "TEXT")
+    @Column(name = "escala_dolor_visual", columnDefinition = "TEXT", nullable = false)
     private Integer escalaDolorVisual;
-
-    @NotNull
-    @Column(name = "requiere_aislamiento", columnDefinition = "TEXT")
+    @Column(name = "requiere_aislamiento", columnDefinition = "TEXT", nullable = false)
     private Integer requiereAislamiento;
-
-    @NotNull
-    @Column(name = "enviada_urg_vital", columnDefinition = "TEXT")
+    @Column(name = "enviada_urg_vital", columnDefinition = "TEXT", nullable = false)
     private Integer enviadaUrgenciaVital;
-
-    @NotEmpty
-    @Column(name = "causa_remi_nivel_lll", columnDefinition = "TEXT")
+    @Column(name = "causa_remi_nivel_lll", columnDefinition = "TEXT", nullable = false)
     private String causaRemisionNivelLLL;
-
-    @NotNull
-    @Column(name = "estado", columnDefinition = "TEXT")
+    @Column(name = "estado", columnDefinition = "TEXT", nullable = false)
     private Integer estado;
-
     @Column(name = "causa_rechazo", columnDefinition = "TEXT")
     private String causaRechazo;
-
-    @NotEmpty
-    @Column(name = "nom_med_reg_decision", columnDefinition = "TEXT")
+    @Column(name = "nom_med_reg_decision", columnDefinition = "TEXT", nullable = false)
     private String nombreMedicoRegistraDecision;
-
-    //relación con ingresos
-    @OneToMany(mappedBy = "datos", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "datos", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Ingreso> ingresos;
 
+    @PrePersist
+    public void prePersist() {
+        fecha = LocalDateTime.now();
+        fechaComentario = LocalDate.now();
+    }
 }

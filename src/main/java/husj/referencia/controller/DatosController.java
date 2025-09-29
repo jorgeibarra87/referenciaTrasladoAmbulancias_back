@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,41 +16,31 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
 
+@Tag(name = "Datos", description = "Operaciones para realizar consultas de información de pacientes de referencia")
 @SecurityRequirement(name = "Bearer Authentication")
+@AllArgsConstructor
 @RestController
 @RequestMapping("/datos")
-@Tag(name = "Datos", description = "Operaciones para realizar consultas de información de pacientes de referencia")
 public class DatosController {
-    private final DatosService datosService;
 
-    public DatosController(DatosService datosService) {
-        this.datosService = datosService;
-    }
+    private final DatosService datosService;
 
     // Listar con paginación manual
     @Operation(summary = "Obtener Datos paginados", description = "Devuelve una lista de datos de los pacientes de referencia paginados en los parámetros se pasa la pagina y el tamaño) .",
             tags={"Datos"})
     @GetMapping
-    public Page<DatosDTO> listar(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
+    public Page<DatosDTO> listar(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
         return datosService.listarDatos(page, size);
     }
-
     // endpoint para filtrar por rango de fechas
     @Operation(summary = "Obtener Datos filtrados", description = "Devuelve una lista de datos de los pacientes de referencia filtrados en un rango de fechas) .",
             tags={"Datos"})
     @GetMapping("/filtro-fecha")
     public ResponseEntity<List<DatosDTO>> filtrarPorFecha(@Valid @RequestBody FiltroFechaRequest filtro) {
-
         if (filtro.getFechaInicio().isAfter(filtro.getFechaFin())) {
             return ResponseEntity.badRequest().build();
         }
-
-        List<DatosDTO> resultado = datosService.listarDatosPorRangoFecha(
-                filtro.getFechaInicio(),
-                filtro.getFechaFin()
-        );
+        List<DatosDTO> resultado = datosService.listarDatosPorRangoFecha(filtro.getFechaInicio(),filtro.getFechaFin());
 
         return ResponseEntity.ok(resultado);
     }
@@ -71,9 +62,7 @@ public class DatosController {
         return ResponseEntity.ok(resultado);
     }
 
-    // Crear nuevo
-    @Operation(summary = "Crear Datos", description = "Permite crear un nuevo dato.",
-            tags={"Datos"})
+    @Operation(summary = "Crear Datos", description = "Permite crear un nuevo dato.",            tags={"Datos"})
     @PostMapping
     public DatosDTO crear(@RequestBody DatosDTO datos) {
         return datosService.guardar(datos);

@@ -32,33 +32,25 @@ public class IngresoController {
     }
 
     // Buscar por ID
-    @Operation(summary = "Obtener Ingreso por id", description = "Devuelve el Ingreso por el parámetro id.",
-            tags={"Ingresos"})
+    @Operation(summary = "Obtener Ingreso por id", description = "Devuelve el Ingreso por el parámetro id.", tags={"Ingresos"})
     @GetMapping("/{id}")
     public Optional<IngresoDTO> obtenerPorId(@PathVariable Long id) {
         return ingresoService.buscarPorId(id);
     }
 
     // Crear nuevo
-    @Operation(summary = "Crear Ingreso", description = "Permite crear un nuevo Ingreso.",
-            tags={"Ingresos"})
+    @Operation(summary = "Crear Ingreso", description = "Permite crear un nuevo Ingreso.", tags={"Ingresos"})
     @PostMapping
     public IngresoDTO crear(@RequestBody IngresoDTO ingreso) {
         return ingresoService.guardar(ingreso);
     }
 
     // Actualizar
-    @Operation(summary = "Actualizar Ingreso por id", description = "Actualiza los Ingresos por el parámetro id.",
-            tags={"Ingresos"})
+    @Operation(summary = "Actualizar Ingreso por id", description = "Actualiza los Ingresos por el parámetro id.", tags={"Ingresos"})
     @PutMapping("/{id}")
     public IngresoDTO actualizar(@PathVariable Long id, @RequestBody IngresoDTO ingreso) {
-        ingreso.setId(id);
+//        ingreso.setId(id);
         return ingresoService.guardar(ingreso);
     }
 
-    // Eliminar
-//    @DeleteMapping("/{id}")
-//    public void eliminar(@PathVariable Long id) {
-//        ingresoService.eliminar(id);
-//    }
 }

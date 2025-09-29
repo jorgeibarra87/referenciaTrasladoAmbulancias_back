@@ -2,6 +2,7 @@ package husj.referencia.service.impl;
 
 import husj.referencia.model.dto.DatosDTO;
 import husj.referencia.model.entity.Datos;
+import husj.referencia.model.entity.Ingreso;
 import husj.referencia.repository.DatosRepository;
 import husj.referencia.repository.HospitalRepository;
 import husj.referencia.service.DatosService;
@@ -75,20 +76,20 @@ public class DatosServiceImpl implements DatosService {
     @Override
     public DatosDTO guardar(DatosDTO dto) {
         Datos entidad = modelMapper.map(dto, Datos.class);
-
         // setear relaciones
-        if (dto.getIdHospital() != null) {
+        if (dto.getHospital_id() != null) {
             entidad.setHospital(
-                    hospitalRepository.findById(dto.getIdHospital()).orElse(null)
+                    hospitalRepository.findById(dto.getHospital_id()).orElseThrow(() -> new RuntimeException("Hospital no encontrado"))
             );
+        }
+        if(entidad.getIngresos() != null){
+            for(Ingreso ingreso : entidad.getIngresos()){
+                ingreso.setDatos(entidad);
+            }
         }
 
         Datos guardado = datosRepository.save(entidad);
         return modelMapper.map(guardado, DatosDTO.class);
     }
 
-    @Override
-    public void eliminar(Long id) {
-        datosRepository.deleteById(id);
-    }
 }

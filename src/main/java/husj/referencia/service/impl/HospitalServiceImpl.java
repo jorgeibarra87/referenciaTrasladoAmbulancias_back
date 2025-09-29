@@ -11,6 +11,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -25,10 +26,10 @@ public class HospitalServiceImpl implements HospitalService {
     }
 
     @Override
-    public Page<HospitalDTO> ListarHospital(int page, int size) {
-        Pageable pageable = PageRequest.of(page,size);
-        return hospitalRepository.findAll(pageable)
-                .map(hospital->modelMapper.map(hospital, HospitalDTO.class));
+    public List<HospitalDTO> ListarHospital() {
+        return hospitalRepository.findAll()
+                .stream().map(hospital-> modelMapper.map(hospital, HospitalDTO.class))
+                .toList();
     }
 
     @Override
@@ -45,8 +46,4 @@ public class HospitalServiceImpl implements HospitalService {
         return modelMapper.map(guardado, HospitalDTO.class);
     }
 
-    @Override
-    public void eliminar(Long id) {
-        hospitalRepository.deleteById(id);
-    }
 }
