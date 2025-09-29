@@ -1,6 +1,7 @@
 package husj.referencia.service.impl;
 
-import husj.referencia.model.dto.DatosDTO;
+import husj.referencia.model.dto.request.DatosReqDTO;
+import husj.referencia.model.dto.response.DatosResDTO;
 import husj.referencia.model.entity.Datos;
 import husj.referencia.model.entity.Ingreso;
 import husj.referencia.repository.DatosRepository;
@@ -36,45 +37,39 @@ public class DatosServiceImpl implements DatosService {
 
     @Override
     @Transactional(readOnly = true)
-    public Page<DatosDTO> listarDatos(int page, int size) {
+    public Page<DatosResDTO> listarDatos(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         return datosRepository.findAll(pageable)
-                .map(datos -> modelMapper.map(datos, DatosDTO.class));
+                .map(datos -> modelMapper.map(datos, DatosResDTO.class));
     }
 
-//    @Override
-//    public Page<DatosDTO> listarDatosPorRangoFechaPaginado(LocalDate fechaInicio, LocalDate fechaFin, int page, int size) {
-//        Pageable pageable = PageRequest.of(page, size);
-//        return datosRepository.findByFechaBetween(fechaInicio, fechaFin, pageable)
-//                .map(datos -> modelMapper.map(datos, DatosDTO.class));
-//    }
 
     @Override
     @Transactional(readOnly = true)
-    public List<DatosDTO> listarDatosPorRangoFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin) {
+    public List<DatosReqDTO> listarDatosPorRangoFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin) {
         List<Datos> datos = datosRepository.findByFechaBetween(fechaInicio, fechaFin);
         return datos.stream()
-                .map(dato -> modelMapper.map(dato, DatosDTO.class))
+                .map(dato -> modelMapper.map(dato, DatosReqDTO.class))
                 .collect(Collectors.toList());
     }
 
     @Override
-    public Optional<DatosDTO> buscarPorId(Long id) {
+    public Optional<DatosReqDTO> buscarPorId(Long id) {
         return datosRepository.findById(id)
-                .map(datos -> modelMapper.map(datos, DatosDTO.class));
+                .map(datos -> modelMapper.map(datos, DatosReqDTO.class));
     }
 
     //método para buscar por documento
     @Override
-    public List<DatosDTO> buscarPorDocumento(String documento) {
+    public List<DatosReqDTO> buscarPorDocumento(String documento) {
         List<Datos> datos = datosRepository.findByIdentificacion(documento);
         return datos.stream()
-                .map(dato -> modelMapper.map(dato, DatosDTO.class))
+                .map(dato -> modelMapper.map(dato, DatosReqDTO.class))
                 .collect(Collectors.toList());
     }
 
     @Override
-    public DatosDTO guardar(DatosDTO dto) {
+    public DatosReqDTO guardar(DatosReqDTO dto) {
         Datos entidad = modelMapper.map(dto, Datos.class);
         // setear relaciones
         if (dto.getHospital_id() != null) {
@@ -89,7 +84,7 @@ public class DatosServiceImpl implements DatosService {
         }
 
         Datos guardado = datosRepository.save(entidad);
-        return modelMapper.map(guardado, DatosDTO.class);
+        return modelMapper.map(guardado, DatosReqDTO.class);
     }
 
 }

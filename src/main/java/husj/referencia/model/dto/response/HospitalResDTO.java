@@ -1,11 +1,11 @@
-package husj.referencia.model.dto;
+package husj.referencia.model.dto.response;
 
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
-public class HospitalDTO {
+public class HospitalResDTO {
     private Long id;
     private String nombre;
     private String ciudad;

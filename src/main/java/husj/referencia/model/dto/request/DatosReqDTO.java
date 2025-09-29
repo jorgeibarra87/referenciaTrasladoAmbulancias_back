@@ -1,15 +1,14 @@
-package husj.referencia.model.dto;
+package husj.referencia.model.dto.request;
 
+import husj.referencia.model.dto.IngresoDTO;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
 @Setter
-public class DatosDTO {
+public class DatosReqDTO {
     private String nombres;
     private String apellidos;
     private String identificacion;

@@ -45,12 +45,5 @@ public class IngresoController {
         return ingresoService.guardar(ingreso);
     }
 
-    // Actualizar
-    @Operation(summary = "Actualizar Ingreso por id", description = "Actualiza los Ingresos por el parámetro id.", tags={"Ingresos"})
-    @PutMapping("/{id}")
-    public IngresoDTO actualizar(@PathVariable Long id, @RequestBody IngresoDTO ingreso) {
-//        ingreso.setId(id);
-        return ingresoService.guardar(ingreso);
-    }
 
 }

@@ -1,14 +1,11 @@
 package husj.referencia.service.impl;
 
-import husj.referencia.model.dto.HospitalDTO;
+import husj.referencia.model.dto.request.HospitalReqDTO;
 import husj.referencia.model.entity.Hospital;
 import husj.referencia.repository.HospitalRepository;
 import husj.referencia.service.HospitalService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,24 +23,24 @@ public class HospitalServiceImpl implements HospitalService {
     }
 
     @Override
-    public List<HospitalDTO> ListarHospital() {
+    public List<HospitalReqDTO> ListarHospital() {
         return hospitalRepository.findAll()
-                .stream().map(hospital-> modelMapper.map(hospital, HospitalDTO.class))
+                .stream().map(hospital-> modelMapper.map(hospital, HospitalReqDTO.class))
                 .toList();
     }
 
     @Override
-    public Optional<HospitalDTO> buscarPorId(Long id) {
+    public Optional<HospitalReqDTO> buscarPorId(Long id) {
         return hospitalRepository.findById(id)
-                .map(hospital -> modelMapper.map(hospital,HospitalDTO.class));
+                .map(hospital -> modelMapper.map(hospital, HospitalReqDTO.class));
     }
 
     @Override
-    public HospitalDTO guardar(HospitalDTO dto) {
+    public HospitalReqDTO guardar(HospitalReqDTO dto) {
         Hospital entidad = modelMapper.map(dto, Hospital.class);
 
         Hospital guardado = hospitalRepository.save(entidad);
-        return modelMapper.map(guardado, HospitalDTO.class);
+        return modelMapper.map(guardado, HospitalReqDTO.class);
     }
 
 }
