@@ -10,8 +10,8 @@ import java.util.Optional;
 public interface DatosService {
 
     Page<DatosResDTO> listarDatos(int page, int size);
-    List<DatosReqDTO> listarDatosPorRangoFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin);
-    Optional<DatosReqDTO> buscarPorId(Long id);
-    List<DatosReqDTO> buscarPorDocumento(String documento);
+    List<DatosResDTO> listarDatosPorRangoFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin);
+    Optional<DatosResDTO> buscarPorId(Long id);
+    List<DatosResDTO> buscarPorDocumento(String documento);
     DatosReqDTO guardar(DatosReqDTO datos);
 }

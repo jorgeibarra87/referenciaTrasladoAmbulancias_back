@@ -46,25 +46,25 @@ public class DatosServiceImpl implements DatosService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<DatosReqDTO> listarDatosPorRangoFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin) {
+    public List<DatosResDTO> listarDatosPorRangoFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin) {
         List<Datos> datos = datosRepository.findByFechaBetween(fechaInicio, fechaFin);
         return datos.stream()
-                .map(dato -> modelMapper.map(dato, DatosReqDTO.class))
+                .map(dato -> modelMapper.map(dato, DatosResDTO.class))
                 .collect(Collectors.toList());
     }
 
     @Override
-    public Optional<DatosReqDTO> buscarPorId(Long id) {
+    public Optional<DatosResDTO> buscarPorId(Long id) {
         return datosRepository.findById(id)
-                .map(datos -> modelMapper.map(datos, DatosReqDTO.class));
+                .map(datos -> modelMapper.map(datos, DatosResDTO.class));
     }
 
     //método para buscar por documento
     @Override
-    public List<DatosReqDTO> buscarPorDocumento(String documento) {
+    public List<DatosResDTO> buscarPorDocumento(String documento) {
         List<Datos> datos = datosRepository.findByIdentificacion(documento);
         return datos.stream()
-                .map(dato -> modelMapper.map(dato, DatosReqDTO.class))
+                .map(dato -> modelMapper.map(dato, DatosResDTO.class))
                 .collect(Collectors.toList());
     }
 

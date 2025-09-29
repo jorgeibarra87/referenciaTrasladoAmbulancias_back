@@ -37,11 +37,11 @@ public class DatosController {
     @Operation(summary = "Obtener Datos filtrados", description = "Devuelve una lista de datos de los pacientes de referencia filtrados en un rango de fechas) .",
             tags={"Datos"})
     @GetMapping("/filtro-fecha")
-    public ResponseEntity<List<DatosReqDTO>> filtrarPorFecha(@Valid @RequestBody FiltroFechaRequest filtro) {
+    public ResponseEntity<List<DatosResDTO>> filtrarPorFecha(@Valid @RequestBody FiltroFechaRequest filtro) {
         if (filtro.getFechaInicio().isAfter(filtro.getFechaFin())) {
             return ResponseEntity.badRequest().build();
         }
-        List<DatosReqDTO> resultado = datosService.listarDatosPorRangoFecha(filtro.getFechaInicio(),filtro.getFechaFin());
+        List<DatosResDTO> resultado = datosService.listarDatosPorRangoFecha(filtro.getFechaInicio(),filtro.getFechaFin());
 
         return ResponseEntity.ok(resultado);
     }
@@ -50,7 +50,7 @@ public class DatosController {
     @Operation(summary = "Obtener Datos por id", description = "Devuelve el dato por el parámetro id.",
             tags={"Datos"})
     @GetMapping("/{id}")
-    public Optional<DatosReqDTO> obtenerPorId(@PathVariable Long id) {
+    public Optional<DatosResDTO> obtenerPorId(@PathVariable Long id) {
         return datosService.buscarPorId(id);
     }
 
@@ -58,8 +58,8 @@ public class DatosController {
     @Operation(summary = "Obtener Datos por documento", description = "Devuelve una lista de datos de los pacientes de referencia filtrados por documento.",
             tags={"Datos"})
     @GetMapping("/por-documento")
-    public ResponseEntity<List<DatosReqDTO>> buscarPorDocumento(@Valid @RequestBody FiltroDocumentoRequest filtro) {
-        List<DatosReqDTO> resultado = datosService.buscarPorDocumento(filtro.getDocumento());
+    public ResponseEntity<List<DatosResDTO>> buscarPorDocumento(@Valid @RequestBody FiltroDocumentoRequest filtro) {
+        List<DatosResDTO> resultado = datosService.buscarPorDocumento(filtro.getDocumento());
         return ResponseEntity.ok(resultado);
     }
 
