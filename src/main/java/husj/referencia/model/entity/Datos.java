@@ -1,8 +1,7 @@
 package husj.referencia.model.entity;
 
+import husj.referencia.model.enums.GeneroEnum;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -33,50 +32,55 @@ public class Datos {
     @Column(nullable = false)
     private Integer edad;
     @Column(nullable = false)
-    private String sexo;
+    @Enumerated(EnumType.STRING)
+    private GeneroEnum sexo;
     @Column(name = "entidad_social", nullable = false)
     private String entidadSocial;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_hospital")
+    @JoinColumn(name = "id_hospital", nullable = false, foreignKey = @ForeignKey(name = "fk_datos_hospital"))
     private Hospital hospital;
     @Column(name = "medico_sol_remi", nullable = false)
     private String medicoSolicitanteRemision;
-    @Column(name = "especialidad_sol_remi", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "especialidad_sol_remi", nullable = false)
     private String especialidadSolicitanteRemision;
     @Column(name = "diagnostico_remi", columnDefinition = "TEXT", nullable = false)
     private String diagnosticoRemision;
-    @Column(name = "nombre_per_reci_comen", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "nombre_per_reci_comen", nullable = false)
     private String nombrePersonaRecibeComentario;
     @Column(name = "observaciones", columnDefinition = "TEXT", nullable = false)
     private String observaciones;
-    @Column(name = "fc", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "fc", nullable = false)
     private String fc;
-    @Column(name = "fr", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "fr", nullable = false)
     private String fr;
-    @Column(name = "ta", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "ta",  nullable = false)
     private String ta;
-    @Column(name = "temperatura", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "temperatura", nullable = false)
     private String temperatura;
-    @Column(name = "sodos", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "sodos", nullable = false)
     private String sodos;
-    @Column(name = "glasgow", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "glasgow", nullable = false)
     private String glasgow;
-    @Column(name = "escala_dolor_visual", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "escala_dolor_visual", nullable = false)
     private Integer escalaDolorVisual;
-    @Column(name = "requiere_aislamiento", columnDefinition = "TEXT", nullable = false)
-    private Integer requiereAislamiento;
-    @Column(name = "enviada_urg_vital", columnDefinition = "TEXT", nullable = false)
-    private Integer enviadaUrgenciaVital;
+    @Column(name = "requiere_aislamiento", nullable = false)
+    private Boolean requiereAislamiento;
+    @Column(name = "enviada_urg_vital", nullable = false)
+    private Boolean enviadaUrgenciaVital;
+    @Column(name = "estado", nullable = false)
+    private Boolean estado;
     @Column(name = "causa_remi_nivel_lll", columnDefinition = "TEXT", nullable = false)
     private String causaRemisionNivelLLL;
-    @Column(name = "estado", columnDefinition = "TEXT", nullable = false)
-    private Integer estado;
     @Column(name = "causa_rechazo", columnDefinition = "TEXT")
     private String causaRechazo;
-    @Column(name = "nom_med_reg_decision", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "nom_med_reg_decision", nullable = false)
     private String nombreMedicoRegistraDecision;
     @OneToMany(mappedBy = "datos", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Ingreso> ingresos;
+    @Column(name ="fecha_actualizacion_busqueda_ingresos")
+    private LocalDateTime fechaActualizacionBusquedaIngresos;
+    @Column(name = "observacion_triage", columnDefinition = "TEXT")
+    private String observacionTriage;
 
     @PrePersist
     public void prePersist() {

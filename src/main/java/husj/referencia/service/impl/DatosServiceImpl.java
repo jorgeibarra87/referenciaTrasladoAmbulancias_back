@@ -1,6 +1,8 @@
 package husj.referencia.service.impl;
 
+import husj.referencia.model.dto.request.DatosIngresoUpdateReqDTO;
 import husj.referencia.model.dto.request.DatosReqDTO;
+import husj.referencia.model.dto.request.IngresoReqDTO;
 import husj.referencia.model.dto.response.DatosResDTO;
 import husj.referencia.model.entity.Datos;
 import husj.referencia.model.entity.Ingreso;
@@ -15,9 +17,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -39,37 +41,32 @@ public class DatosServiceImpl implements DatosService {
     @Transactional(readOnly = true)
     public Page<DatosResDTO> listarDatos(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
-        return datosRepository.findAll(pageable)
-                .map(datos -> modelMapper.map(datos, DatosResDTO.class));
+        // fecha de corte con la que decidimos si consultamos ingresos posteriores o no
+        LocalDate fechaCorte = LocalDate.now().minusDays(5);
+
+        return datosRepository.findAllByOrderByIdDesc(pageable)
+                .map(datos -> {
+                    DatosResDTO dto = modelMapper.map(datos, DatosResDTO.class);
+                    dto.setEsAntiguo(datos.getFechaComentario() != null && datos.getFechaComentario().isBefore(fechaCorte));
+                    return dto;
+                });
     }
+
 
 
     @Override
     @Transactional(readOnly = true)
-    public List<DatosResDTO> listarDatosPorRangoFecha(LocalDateTime fechaInicio, LocalDateTime fechaFin) {
+    public List<DatosResDTO> listarDatosPorRangoFecha(LocalDate fechaInicio, LocalDate fechaFin) {
         List<Datos> datos = datosRepository.findByFechaBetween(fechaInicio, fechaFin);
         return datos.stream()
                 .map(dato -> modelMapper.map(dato, DatosResDTO.class))
                 .collect(Collectors.toList());
     }
 
-    @Override
-    public Optional<DatosResDTO> buscarPorId(Long id) {
-        return datosRepository.findById(id)
-                .map(datos -> modelMapper.map(datos, DatosResDTO.class));
-    }
 
-    //método para buscar por documento
-    @Override
-    public List<DatosResDTO> buscarPorDocumento(String documento) {
-        List<Datos> datos = datosRepository.findByIdentificacion(documento);
-        return datos.stream()
-                .map(dato -> modelMapper.map(dato, DatosResDTO.class))
-                .collect(Collectors.toList());
-    }
 
     @Override
-    public DatosReqDTO guardar(DatosReqDTO dto) {
+    public DatosResDTO guardar(DatosReqDTO dto) {
         Datos entidad = modelMapper.map(dto, Datos.class);
         // setear relaciones
         if (dto.getHospital_id() != null) {
@@ -84,7 +81,76 @@ public class DatosServiceImpl implements DatosService {
         }
 
         Datos guardado = datosRepository.save(entidad);
-        return modelMapper.map(guardado, DatosReqDTO.class);
+        return modelMapper.map(guardado, DatosResDTO.class);
+    }
+
+    @Override
+    public void actualizarFechasRegistroParaBuscarIngresos(List<Long> ids) {
+        List<Datos> datosList = datosRepository.findAllById(ids);
+        LocalDateTime ahora = LocalDateTime.now();
+        datosList.forEach(datos -> datos.setFechaActualizacionBusquedaIngresos(ahora));
+        datosRepository.saveAll(datosList);
+    }
+
+    @Override
+    public List<DatosResDTO> actualizarIngresos(List<DatosIngresoUpdateReqDTO> datos) {
+
+        List<Long> ids = datos.stream().map(DatosIngresoUpdateReqDTO::getId).toList();
+
+        Map<Long, List<IngresoReqDTO>> updatesMap = datos.stream()
+                .collect(Collectors.toMap(
+                        DatosIngresoUpdateReqDTO::getId,
+                        DatosIngresoUpdateReqDTO::getIngresos
+                ));
+
+        List<Datos> datosLote = datosRepository.findAllByIdWithIngresos(ids);
+
+        for(Datos dato : datosLote){
+            List<IngresoReqDTO> ingresosNuevosDto = updatesMap.get(dato.getId());
+            // Mappear los DTOs
+            List<Ingreso> nuevosIngresos = ingresosNuevosDto.stream().map(d -> modelMapper.map(d, Ingreso.class)).toList();
+            Set<LocalDate> fechasExistentes = dato.getIngresos().stream()
+                    .map(Ingreso::getFechaIngreso)
+                    .collect(Collectors.toSet());
+
+            for(Ingreso nuevoIngreso : nuevosIngresos){
+                if(!fechasExistentes.contains(nuevoIngreso.getFechaIngreso())){
+                    nuevoIngreso.setDatos(dato);
+                    dato.getIngresos().add(nuevoIngreso);
+                }
+            }
+        }
+        datosRepository.saveAll(datosLote);
+        return datosLote.stream().map(m -> modelMapper.map(m, DatosResDTO.class)).collect(Collectors.toList());
+    }
+
+    @Override
+    public DatosResDTO actualizarComentarioTriage(Long id, String comentario) {
+        Datos datosOpt = datosRepository.findById(id).orElseThrow(() -> new RuntimeException("Dato no encontrado"));
+        datosOpt.setObservacionTriage(comentario);
+        return modelMapper.map(datosRepository.save(datosOpt), DatosResDTO.class);
+    }
+
+    @Override
+    public List<DatosResDTO> buscarPorIdODocumento(String valor) {
+        try {
+            Long idCandidato = Long.parseLong(valor);
+            Optional<Datos> datosOpt = datosRepository.findById(idCandidato);
+            if (datosOpt.isPresent()) {
+                return List.of(modelMapper.map(datosOpt.get(), DatosResDTO.class));
+            }
+        } catch (NumberFormatException e) {
+            // No hacemos nada con la excepción. Continuamos al Fallback.
+        } catch (Exception e) {
+            // Dejamos el catch para otros errores inesperados.
+        }
+        List<Datos> datosList = datosRepository.findByIdentificacion(valor);
+        if (datosList.isEmpty()) {
+            return Collections.emptyList();
+        }
+        return datosList.stream()
+                .map(dato -> modelMapper.map(dato, DatosResDTO.class))
+                .collect(Collectors.toList());
     }
 
 }

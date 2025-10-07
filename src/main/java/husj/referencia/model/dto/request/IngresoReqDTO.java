@@ -1,6 +1,5 @@
-package husj.referencia.model.dto;
+package husj.referencia.model.dto.request;
 
-import husj.referencia.model.entity.Datos;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -8,7 +7,7 @@ import java.time.LocalDate;
 
 @Getter
 @Setter
-public class IngresoDTO {
+public class IngresoReqDTO {
 
     private LocalDate fechaIngreso;
 

@@ -1,16 +1,16 @@
 package husj.referencia.service;
 
-import husj.referencia.model.dto.IngresoDTO;
+import husj.referencia.model.dto.request.IngresoReqDTO;
 import org.springframework.data.domain.Page;
 
 import java.util.Optional;
 
 public interface IngresoService {
-    Page<IngresoDTO> ListarIngreso(int page, int size);
+    Page<IngresoReqDTO> ListarIngreso(int page, int size);
 
-    Optional<IngresoDTO> buscarPorId(Long id);
+    Optional<IngresoReqDTO> buscarPorId(Long id);
 
-    IngresoDTO guardar(IngresoDTO ingreso);
+    IngresoReqDTO guardar(IngresoReqDTO ingreso);
 
     void eliminar(Long id);
 }

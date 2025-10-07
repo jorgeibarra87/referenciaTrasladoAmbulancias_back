@@ -1,6 +1,6 @@
 package husj.referencia.controller;
 
-import husj.referencia.model.dto.IngresoDTO;
+import husj.referencia.model.dto.request.IngresoReqDTO;
 import husj.referencia.service.IngresoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -25,7 +25,7 @@ public class IngresoController {
     @Operation(summary = "Obtener Ingresos paginados", description = "Devuelve una lista de datos de los Ingresos de referencia paginados en los parámetros se pasa la pagina y el tamaño) .",
             tags={"Ingresos"})
     @GetMapping
-    public Page<IngresoDTO> listar(
+    public Page<IngresoReqDTO> listar(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         return ingresoService.ListarIngreso(page, size);
@@ -34,14 +34,14 @@ public class IngresoController {
     // Buscar por ID
     @Operation(summary = "Obtener Ingreso por id", description = "Devuelve el Ingreso por el parámetro id.", tags={"Ingresos"})
     @GetMapping("/{id}")
-    public Optional<IngresoDTO> obtenerPorId(@PathVariable Long id) {
+    public Optional<IngresoReqDTO> obtenerPorId(@PathVariable Long id) {
         return ingresoService.buscarPorId(id);
     }
 
     // Crear nuevo
     @Operation(summary = "Crear Ingreso", description = "Permite crear un nuevo Ingreso.", tags={"Ingresos"})
     @PostMapping
-    public IngresoDTO crear(@RequestBody IngresoDTO ingreso) {
+    public IngresoReqDTO crear(@RequestBody IngresoReqDTO ingreso) {
         return ingresoService.guardar(ingreso);
     }
 

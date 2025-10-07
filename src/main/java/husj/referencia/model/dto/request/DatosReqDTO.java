@@ -1,6 +1,5 @@
 package husj.referencia.model.dto.request;
 
-import husj.referencia.model.dto.IngresoDTO;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -28,11 +27,11 @@ public class DatosReqDTO {
     private String sodos;
     private String glasgow;
     private Integer escalaDolorVisual;
-    private Integer requiereAislamiento;
-    private Integer enviadaUrgenciaVital;
+    private Boolean requiereAislamiento;
+    private Boolean enviadaUrgenciaVital;
+    private Boolean estado;
     private String causaRemisionNivelLLL;
-    private Integer estado;
     private String causaRechazo;
     private String nombreMedicoRegistraDecision;
-    private List<IngresoDTO> ingresos;
+    private List<IngresoReqDTO> ingresos;
 }

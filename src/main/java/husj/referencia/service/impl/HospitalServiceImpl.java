@@ -1,6 +1,7 @@
 package husj.referencia.service.impl;
 
 import husj.referencia.model.dto.request.HospitalReqDTO;
+import husj.referencia.model.dto.response.HospitalResDTO;
 import husj.referencia.model.entity.Hospital;
 import husj.referencia.repository.HospitalRepository;
 import husj.referencia.service.HospitalService;
@@ -23,16 +24,16 @@ public class HospitalServiceImpl implements HospitalService {
     }
 
     @Override
-    public List<HospitalReqDTO> ListarHospital() {
+    public List<HospitalResDTO> ListarHospital() {
         return hospitalRepository.findAll()
-                .stream().map(hospital-> modelMapper.map(hospital, HospitalReqDTO.class))
+                .stream().map(hospital-> modelMapper.map(hospital, HospitalResDTO.class))
                 .toList();
     }
 
     @Override
-    public Optional<HospitalReqDTO> buscarPorId(Long id) {
+    public Optional<HospitalResDTO> buscarPorId(Long id) {
         return hospitalRepository.findById(id)
-                .map(hospital -> modelMapper.map(hospital, HospitalReqDTO.class));
+                .map(hospital -> modelMapper.map(hospital, HospitalResDTO.class));
     }
 
     @Override

@@ -1,14 +1,21 @@
 package husj.referencia.model.dto.response;
 
-import husj.referencia.model.dto.IngresoDTO;
+import husj.referencia.model.dto.request.IngresoReqDTO;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
 @Setter
 public class DatosResDTO {
+
+    private Long id;
+    private LocalDate fechaComentario;
+    private LocalDateTime fecha;
     private String nombres;
     private String apellidos;
     private String identificacion;
@@ -28,11 +35,15 @@ public class DatosResDTO {
     private String sodos;
     private String glasgow;
     private Integer escalaDolorVisual;
-    private Integer requiereAislamiento;
-    private Integer enviadaUrgenciaVital;
+    private Boolean requiereAislamiento;
+    private Boolean enviadaUrgenciaVital;
+    private Boolean estado;
     private String causaRemisionNivelLLL;
-    private Integer estado;
     private String causaRechazo;
     private String nombreMedicoRegistraDecision;
-    private List<IngresoDTO> ingresos;
+    @Schema(description = "atributo que indica si el registro es antiguo mayor a 5 días para no realizar consulta de sus ingresos")
+    private boolean esAntiguo;
+    private LocalDateTime fechaActualizacionBusquedaIngresos;
+    private String observacionTriage;
+    private List<IngresoReqDTO> ingresos;
 }

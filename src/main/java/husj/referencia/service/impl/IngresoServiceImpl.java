@@ -1,7 +1,6 @@
 package husj.referencia.service.impl;
 
-import husj.referencia.model.dto.IngresoDTO;
-import husj.referencia.model.entity.Ingreso;
+import husj.referencia.model.dto.request.IngresoReqDTO;
 import husj.referencia.repository.IngresoRepository;
 import husj.referencia.service.IngresoService;
 import org.modelmapper.ModelMapper;
@@ -27,19 +26,19 @@ public class IngresoServiceImpl implements IngresoService {
     }
 
     @Override
-    public Page<IngresoDTO> ListarIngreso(int page, int size) {
+    public Page<IngresoReqDTO> ListarIngreso(int page, int size) {
         Pageable pageable = PageRequest.of(page,size);
         return ingresoRepository.findAll(pageable)
-                .map(ingreso -> modelMapper.map(ingreso, IngresoDTO.class));
+                .map(ingreso -> modelMapper.map(ingreso, IngresoReqDTO.class));
     }
 
     @Override
-    public Optional<IngresoDTO> buscarPorId(Long id) {
+    public Optional<IngresoReqDTO> buscarPorId(Long id) {
         return Optional.empty();
     }
 
     @Override
-    public IngresoDTO guardar(IngresoDTO ingreso) {
+    public IngresoReqDTO guardar(IngresoReqDTO ingreso) {
         return null;
     }
 

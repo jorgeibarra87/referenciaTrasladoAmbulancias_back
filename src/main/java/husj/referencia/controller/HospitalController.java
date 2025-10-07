@@ -1,6 +1,7 @@
 package husj.referencia.controller;
 
 import husj.referencia.model.dto.request.HospitalReqDTO;
+import husj.referencia.model.dto.response.HospitalResDTO;
 import husj.referencia.service.HospitalService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -24,14 +25,14 @@ public class HospitalController {
     @Operation(summary = "Obtener Datos paginados", description = "Devuelve una lista de datos de los Hospitales de referencia paginados en los parámetros se pasa la pagina y el tamaño) .",
             tags={"Hospitales"})
     @GetMapping
-    public List<HospitalReqDTO> listar() {
+    public List<HospitalResDTO> listar() {
         return hospitalService.ListarHospital();
     }
 
     // Buscar por ID
     @Operation(summary = "Obtener Datos por id", description = "Devuelve el Hospital por el parámetro id.", tags={"Hospitales"})
     @GetMapping("/{id}")
-    public Optional<HospitalReqDTO> obtenerPorId(@PathVariable Long id) {
+    public Optional<HospitalResDTO> obtenerPorId(@PathVariable Long id) {
         return hospitalService.buscarPorId(id);
     }
 
@@ -39,14 +40,6 @@ public class HospitalController {
     @Operation(summary = "Crear Hospital", description = "Permite crear un nuevo Hospital.", tags={"Hospitales"})
     @PostMapping
     public HospitalReqDTO crear(@RequestBody HospitalReqDTO hospital) {
-        return hospitalService.guardar(hospital);
-    }
-
-    // Actualizar
-    @Operation(summary = "Actualizar Hospital por id", description = "Actualiza los Hospitales por el parámetro id.", tags={"Hospitales"})
-    @PutMapping("/{id}")
-    public HospitalReqDTO actualizar(@PathVariable Long id, @RequestBody HospitalReqDTO hospital) {
-        hospital.setId(id);
         return hospitalService.guardar(hospital);
     }
 

@@ -41,6 +41,11 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorizeRequests -> {
                             authorizeRequests.requestMatchers(AUTH_WHITLIST).permitAll();
+                            authorizeRequests.requestMatchers(HttpMethod.GET, "/datos/**").hasAnyRole("ADMINISTRADOR", "REFERENCIA_EXPORTAR_DATA", "REFERENCIA_FORMULARIO", "REFERENCIA_MODIFICAR_DATA","REFERENCIA_COMENTARIO_TRIAGE");
+                            authorizeRequests.requestMatchers(HttpMethod.PUT, "/datos/actualizar-ingresos").hasAnyRole("ADMINISTRADOR", "REFERENCIA_EXPORTAR_DATA", "REFERENCIA_MODIFICAR_DATA","REFERENCIA_COMENTARIO_TRIAGE");
+                            authorizeRequests.requestMatchers(HttpMethod.PUT, "/datos/observacion-triage/**").hasAnyRole("ADMINISTRADOR", "REFERENCIA_COMENTARIO_TRIAGE");
+                            authorizeRequests.requestMatchers(HttpMethod.PUT, "/datos/comentario").hasAnyRole("ADMINISTRADOR", "REFERENCIA_MODIFICAR_DATA");
+                            authorizeRequests.requestMatchers(HttpMethod.POST, "/datos/**").hasAnyRole("ADMINISTRADOR", "REFERENCIA_FORMULARIO");
                             authorizeRequests.anyRequest().authenticated();
                         }
                 )

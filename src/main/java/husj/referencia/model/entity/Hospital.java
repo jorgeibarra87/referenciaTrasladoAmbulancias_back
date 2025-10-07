@@ -14,11 +14,9 @@ public class Hospital {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_hospital")
     private Long id;
-
-    @Column(name = "nombre")
+    @Column(name = "nombre", nullable = false)
     private String nombre;
-
-    @Column(name = "ciudad")
+    @Column(name = "ciudad", nullable = false)
     private String ciudad;
 
 }
