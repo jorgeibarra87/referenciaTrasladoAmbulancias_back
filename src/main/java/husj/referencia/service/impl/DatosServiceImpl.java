@@ -9,6 +9,7 @@ import husj.referencia.model.entity.Ingreso;
 import husj.referencia.repository.DatosRepository;
 import husj.referencia.repository.HospitalRepository;
 import husj.referencia.service.DatosService;
+import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -22,20 +23,13 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@AllArgsConstructor
 @Service
 public class DatosServiceImpl implements DatosService {
+
     private final DatosRepository datosRepository;
     private final HospitalRepository hospitalRepository;
     private final ModelMapper modelMapper;
-
-    @Autowired
-    public DatosServiceImpl(DatosRepository datosRepository,
-                            HospitalRepository hospitalRepository,
-                            ModelMapper modelMapper) {
-        this.datosRepository = datosRepository;
-        this.hospitalRepository = hospitalRepository;
-        this.modelMapper = modelMapper;
-    }
 
     @Override
     @Transactional(readOnly = true)
@@ -52,8 +46,6 @@ public class DatosServiceImpl implements DatosService {
                 });
     }
 
-
-
     @Override
     @Transactional(readOnly = true)
     public List<DatosResDTO> listarDatosPorRangoFecha(LocalDate fechaInicio, LocalDate fechaFin) {
@@ -62,8 +54,6 @@ public class DatosServiceImpl implements DatosService {
                 .map(dato -> modelMapper.map(dato, DatosResDTO.class))
                 .collect(Collectors.toList());
     }
-
-
 
     @Override
     public DatosResDTO guardar(DatosReqDTO dto) {
@@ -96,7 +86,6 @@ public class DatosServiceImpl implements DatosService {
     public List<DatosResDTO> actualizarIngresos(List<DatosIngresoUpdateReqDTO> datos) {
 
         List<Long> ids = datos.stream().map(DatosIngresoUpdateReqDTO::getId).toList();
-
         Map<Long, List<IngresoReqDTO>> updatesMap = datos.stream()
                 .collect(Collectors.toMap(
                         DatosIngresoUpdateReqDTO::getId,

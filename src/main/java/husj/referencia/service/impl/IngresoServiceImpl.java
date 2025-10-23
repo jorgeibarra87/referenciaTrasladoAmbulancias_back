@@ -3,6 +3,7 @@ package husj.referencia.service.impl;
 import husj.referencia.model.dto.request.IngresoReqDTO;
 import husj.referencia.repository.IngresoRepository;
 import husj.referencia.service.IngresoService;
+import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -12,18 +13,12 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+@AllArgsConstructor
 @Service
 public class IngresoServiceImpl implements IngresoService {
+
     private final IngresoRepository ingresoRepository;
     private final ModelMapper modelMapper;
-
-    @Autowired
-    public IngresoServiceImpl(IngresoRepository ingresoRepository,
-                              ModelMapper modelMapper){
-
-        this.ingresoRepository = ingresoRepository;
-        this.modelMapper = modelMapper;
-    }
 
     @Override
     public Page<IngresoReqDTO> ListarIngreso(int page, int size) {

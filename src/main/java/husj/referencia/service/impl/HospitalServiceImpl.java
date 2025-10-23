@@ -5,6 +5,7 @@ import husj.referencia.model.dto.response.HospitalResDTO;
 import husj.referencia.model.entity.Hospital;
 import husj.referencia.repository.HospitalRepository;
 import husj.referencia.service.HospitalService;
+import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -12,16 +13,12 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+@AllArgsConstructor
 @Service
 public class HospitalServiceImpl implements HospitalService {
 
     private final HospitalRepository hospitalRepository;
     private final ModelMapper modelMapper;
-    @Autowired
-    public HospitalServiceImpl(HospitalRepository hospitalRepository, ModelMapper modelMapper){
-        this.hospitalRepository= hospitalRepository;
-        this.modelMapper = modelMapper;
-    }
 
     @Override
     public List<HospitalResDTO> ListarHospital() {

@@ -76,6 +76,7 @@ public class Datos {
     @Column(name = "nom_med_reg_decision", nullable = false)
     private String nombreMedicoRegistraDecision;
     @OneToMany(mappedBy = "datos", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OrderBy("fechaIngreso DESC")
     private List<Ingreso> ingresos;
     @Column(name ="fecha_actualizacion_busqueda_ingresos")
     private LocalDateTime fechaActualizacionBusquedaIngresos;
