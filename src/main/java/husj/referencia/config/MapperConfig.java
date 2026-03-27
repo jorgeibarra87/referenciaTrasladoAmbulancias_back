@@ -1,5 +1,9 @@
 package husj.referencia.config;
 
+import husj.referencia.model.dto.response.CuentaMedicaResponseDTO;
+import husj.referencia.model.dto.response.FacturacionResponseDTO;
+import husj.referencia.model.entity.CuentaMedica;
+import husj.referencia.model.entity.Facturacion;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,6 +20,18 @@ public class MapperConfig {
         mapper.getConfiguration()
                 .setFieldMatchingEnabled(true)
                 .setFieldAccessLevel(org.modelmapper.config.Configuration.AccessLevel.PRIVATE);
+        mapper.typeMap(Facturacion.class, FacturacionResponseDTO.class)
+                .addMappings(m -> {
+                    m.map(src -> src.getTraslado().getDocumento(),   FacturacionResponseDTO::setDocumento);
+                    m.map(src -> src.getTraslado().getNomPaciente(), FacturacionResponseDTO::setNomPaciente);
+
+                });
+
+        mapper.typeMap(CuentaMedica.class, CuentaMedicaResponseDTO.class)
+                .addMappings(m -> {
+                    m.map(src -> src.getTraslado().getDocumento(),   CuentaMedicaResponseDTO::setDocumento);
+                    m.map(src -> src.getTraslado().getNomPaciente(), CuentaMedicaResponseDTO::setNomPaciente);
+                });
 
         return mapper;
     }
