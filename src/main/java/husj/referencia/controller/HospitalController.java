@@ -4,7 +4,6 @@ import husj.referencia.model.dto.request.HospitalReqDTO;
 import husj.referencia.model.dto.response.HospitalResDTO;
 import husj.referencia.service.HospitalService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -13,7 +12,6 @@ import java.util.List;
 import java.util.Optional;
 
 @AllArgsConstructor
-@SecurityRequirement(name = "Bearer Authentication")
 @RestController
 @RequestMapping("/hospitales")
 @Tag(name = "Hospitales", description = "Operaciones para realizar consultas de información de hospitales en referencia")
