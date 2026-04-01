@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "traslado")
+@Table(name = "traslado", uniqueConstraints = {@UniqueConstraint(columnNames = "INGRESO")})
 @Getter
 @Setter
 public class Traslado {
@@ -25,7 +25,7 @@ public class Traslado {
     private String nomPaciente;
     @Column(name = "DOCUMENTO", nullable = false, length = 255)
     private String documento;
-    @Column(name = "INGRESO", nullable = false, length = 20)
+    @Column(name = "INGRESO", length = 20, unique = true)
     private String ingreso;
     @Column(name = "EPS", nullable = false, length = 150)
     private String eps;
