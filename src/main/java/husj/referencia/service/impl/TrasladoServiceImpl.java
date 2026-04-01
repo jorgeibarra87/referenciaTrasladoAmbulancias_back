@@ -45,6 +45,9 @@ public class TrasladoServiceImpl implements TrasladoService {
         }else{
             entity.setEstado(request.getEstado());
         }
+        if(entity.getIngreso().equals("SIN INGRESO")){
+            entity.setIngreso(null);
+        }
         Traslado guardado = trasladoRepository.save(entity);
         return modelMapper.map(guardado, TrasladoResponseDTO.class);
     }
