@@ -19,6 +19,7 @@ public class CuentaMedicaResponseDTO {
     private Long trasladoId;
     private String documento;
     private String nomPaciente;
+    private String ingreso;
     private LocalDateTime fechaCuenta;
     private String servicioEgreso;
     private String responsableAuditoria;

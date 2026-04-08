@@ -24,6 +24,7 @@ public class MapperConfig {
                 .addMappings(m -> {
                     m.map(src -> src.getTraslado().getDocumento(),   FacturacionResponseDTO::setDocumento);
                     m.map(src -> src.getTraslado().getNomPaciente(), FacturacionResponseDTO::setNomPaciente);
+                    m.map(src -> src.getTraslado().getIngreso(), FacturacionResponseDTO::setIngreso);
 
                 });
 
@@ -31,6 +32,7 @@ public class MapperConfig {
                 .addMappings(m -> {
                     m.map(src -> src.getTraslado().getDocumento(),   CuentaMedicaResponseDTO::setDocumento);
                     m.map(src -> src.getTraslado().getNomPaciente(), CuentaMedicaResponseDTO::setNomPaciente);
+                    m.map(src -> src.getTraslado().getIngreso(), CuentaMedicaResponseDTO::setIngreso);
                 });
 
         return mapper;

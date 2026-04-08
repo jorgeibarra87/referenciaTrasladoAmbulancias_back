@@ -19,6 +19,7 @@ public class FacturacionResponseDTO {
     private Long trasladoId;
     private String documento;
     private String nomPaciente;
+    private String ingreso;
     private String servicio;
     private LocalDateTime fechaPrefactura;
     private String prefactura;
