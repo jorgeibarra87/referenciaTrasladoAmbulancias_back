@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface CuentaMedicaRepository extends JpaRepository<CuentaMedica, Long> {
     List<CuentaMedica> findByTrasladoId(Long trasladoId);
+    List<CuentaMedica> findByTrasladoIdOrderByFechaCuentaDesc(Long trasladoId);
+
 }

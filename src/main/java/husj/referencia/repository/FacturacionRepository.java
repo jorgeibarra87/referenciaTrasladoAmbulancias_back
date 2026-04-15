@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface FacturacionRepository extends JpaRepository<Facturacion, Long> {
     List<Facturacion> findByTrasladoId(Long trasladoId);
+    List<Facturacion> findByTrasladoIdOrderByFechaFacturaDesc(Long trasladoId);
 }
