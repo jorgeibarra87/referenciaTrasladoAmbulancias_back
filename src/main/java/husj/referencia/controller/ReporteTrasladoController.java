@@ -14,7 +14,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/reporte")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
 public class ReporteTrasladoController {
 
     private final ReporteTrasladoService reporteTrasladoService;
