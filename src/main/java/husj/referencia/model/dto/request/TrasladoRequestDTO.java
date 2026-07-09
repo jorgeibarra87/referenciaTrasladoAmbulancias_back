@@ -1,7 +1,5 @@
 package husj.referencia.model.dto.request;
 
-import husj.referencia.model.enums.Archivo;
-import husj.referencia.model.enums.TipoTraslado;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -29,7 +27,7 @@ public class TrasladoRequestDTO {
     @NotBlank(message = "La EPS es obligatoria")
     private String eps;
     @NotNull(message = "El tipo de traslado es obligatorio")
-    private TipoTraslado tipoTraslado;
+    private String tipoTraslado;
     @NotBlank(message = "El servicio es obligatorio")
     private String servicio;
     @NotBlank(message = "El destino es obligatorio")
@@ -41,7 +39,7 @@ public class TrasladoRequestDTO {
     private String auxiliarAmbulancia;
     private List<String> medicamentos;
     @NotNull(message = "El archivo es obligatorio")
-    private Archivo archivo;
+    private String archivo;
     private String observaciones;
     private String estado;
 }

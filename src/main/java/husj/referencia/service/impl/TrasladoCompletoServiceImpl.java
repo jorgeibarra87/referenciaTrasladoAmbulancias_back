@@ -28,8 +28,14 @@ public class TrasladoCompletoServiceImpl implements TrasladoCompletoService {
     @Override
     public List<TrasladoCompletoResponseDTO> listarTodos() {
         return trasladoRepository.findAll().stream()
-                .map(traslado -> TrasladoCompletoResponseDTO.builder()
-                        .traslado(modelMapper.map(traslado, TrasladoResponseDTO.class))
+                .map(traslado -> {
+                    TrasladoResponseDTO dto = modelMapper.map(traslado, TrasladoResponseDTO.class);
+                    dto.setTipoTraslado(traslado.getTipoTraslado() != null ? traslado.getTipoTraslado().getCodigo() : null);
+                    dto.setArchivo(traslado.getArchivo() != null ? traslado.getArchivo().getCodigo() : null);
+                    dto.setAuxiliarReferencia(traslado.getAuxiliarReferencia() != null ? traslado.getAuxiliarReferencia().getNombre() : null);
+                    dto.setAuxiliarAmbulancia(traslado.getAuxiliarAmbulancia() != null ? traslado.getAuxiliarAmbulancia().getNombre() : null);
+                    return TrasladoCompletoResponseDTO.builder()
+                        .traslado(dto)
                         .facturaciones(
                                 facturacionRepository.findByTrasladoId(traslado.getId()).stream()
                                         .map(f -> modelMapper.map(f, FacturacionResponseDTO.class))
@@ -40,8 +46,8 @@ public class TrasladoCompletoServiceImpl implements TrasladoCompletoService {
                                         .map(c -> modelMapper.map(c, CuentaMedicaResponseDTO.class))
                                         .toList()
                         )
-                        .build()
-                )
+                        .build();
+                })
                 .toList();
     }
 }

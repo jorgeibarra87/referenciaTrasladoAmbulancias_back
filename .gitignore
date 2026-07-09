@@ -36,6 +36,7 @@ out/
 /dist/
 /nbdist/
 /.nb-gradle/
+ProxyController.java
 
 ### VS Code ###
 .vscode/

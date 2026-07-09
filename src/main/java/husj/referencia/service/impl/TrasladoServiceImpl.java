@@ -3,7 +3,11 @@ package husj.referencia.service.impl;
 import husj.referencia.model.dto.request.TrasladoRequestDTO;
 import husj.referencia.model.dto.response.TrasladoResponseDTO;
 import husj.referencia.model.entity.Traslado;
-import husj.referencia.repository.TrasladoRepository;
+import husj.referencia.model.entity.catalogo.ArchivoCat;
+import husj.referencia.model.entity.catalogo.AuxiliarAmbulanciaCat;
+import husj.referencia.model.entity.catalogo.AuxiliarReferenciaCat;
+import husj.referencia.model.entity.catalogo.TipoTrasladoCat;
+import husj.referencia.repository.*;
 import husj.referencia.service.TrasladoService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +23,10 @@ import java.util.List;
 public class TrasladoServiceImpl implements TrasladoService {
 
     private final TrasladoRepository trasladoRepository;
+    private final TipoTrasladoCatRepository tipoTrasladoCatRepository;
+    private final ArchivoCatRepository archivoCatRepository;
+    private final AuxiliarReferenciaCatRepository auxiliarReferenciaCatRepository;
+    private final AuxiliarAmbulanciaCatRepository auxiliarAmbulanciaCatRepository;
     private final ModelMapper modelMapper;
 
     @Override
@@ -30,26 +38,26 @@ public class TrasladoServiceImpl implements TrasladoService {
         entity.setDocumento(request.getDocumento());
         entity.setIngreso(request.getIngreso());
         entity.setEps(request.getEps());
-        entity.setTipoTraslado(request.getTipoTraslado());
+        entity.setTipoTraslado(buscarTipoTraslado(request.getTipoTraslado()));
         entity.setServicio(request.getServicio());
         entity.setDestino(request.getDestino());
         entity.setCiudad(request.getCiudad());
         entity.setAutorizacion(request.getAutorizacion());
-        entity.setAuxiliarReferencia(request.getAuxiliarReferencia());
-        entity.setAuxiliarAmbulancia(request.getAuxiliarAmbulancia());
+        entity.setAuxiliarReferencia(buscarAuxiliarReferencia(request.getAuxiliarReferencia()));
+        entity.setAuxiliarAmbulancia(buscarAuxiliarAmbulancia(request.getAuxiliarAmbulancia()));
         entity.setMedicamentos(request.getMedicamentos());
-        entity.setArchivo(request.getArchivo());
+        entity.setArchivo(buscarArchivo(request.getArchivo()));
         entity.setObservaciones(request.getObservaciones());
-        if (request.getEstado() == null || request.getEstado() == ""){
+        if (request.getEstado() == null || request.getEstado().isEmpty()) {
             entity.setEstado("PENDIENTE");
-        }else{
+        } else {
             entity.setEstado(request.getEstado());
         }
-        if(entity.getIngreso().equals("SIN INGRESO")){
+        if (entity.getIngreso() != null && entity.getIngreso().equals("SIN INGRESO")) {
             entity.setIngreso(null);
         }
         Traslado guardado = trasladoRepository.save(entity);
-        return modelMapper.map(guardado, TrasladoResponseDTO.class);
+        return mapearARespuesta(guardado);
     }
 
     @Override
@@ -57,14 +65,14 @@ public class TrasladoServiceImpl implements TrasladoService {
     public TrasladoResponseDTO obtenerPorId(Long id) {
         Traslado entity = trasladoRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Traslado no encontrado con id: " + id));
-        return modelMapper.map(entity, TrasladoResponseDTO.class);
+        return mapearARespuesta(entity);
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<TrasladoResponseDTO> listarTodos() {
         return trasladoRepository.findAll().stream()
-                .map(entity -> modelMapper.map(entity, TrasladoResponseDTO.class))
+                .map(this::mapearARespuesta)
                 .toList();
     }
 
@@ -73,11 +81,28 @@ public class TrasladoServiceImpl implements TrasladoService {
         Traslado entity = trasladoRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Traslado no encontrado con id: " + id));
 
-        // actualiza campos
-        modelMapper.map(request, entity);
+        entity.setFechaTraslado(request.getFechaTraslado());
+        entity.setNomPaciente(request.getNomPaciente());
+        entity.setDocumento(request.getDocumento());
+        entity.setIngreso(request.getIngreso());
+        entity.setEps(request.getEps());
+        entity.setTipoTraslado(buscarTipoTraslado(request.getTipoTraslado()));
+        entity.setServicio(request.getServicio());
+        entity.setDestino(request.getDestino());
+        entity.setCiudad(request.getCiudad());
+        entity.setAutorizacion(request.getAutorizacion());
+        entity.setAuxiliarReferencia(buscarAuxiliarReferencia(request.getAuxiliarReferencia()));
+        entity.setAuxiliarAmbulancia(buscarAuxiliarAmbulancia(request.getAuxiliarAmbulancia()));
+        entity.setMedicamentos(request.getMedicamentos());
+        entity.setArchivo(buscarArchivo(request.getArchivo()));
+        entity.setObservaciones(request.getObservaciones());
+        entity.setEstado(request.getEstado());
 
+        if (entity.getIngreso() != null && entity.getIngreso().equals("SIN INGRESO")) {
+            entity.setIngreso(null);
+        }
         Traslado actualizado = trasladoRepository.save(entity);
-        return modelMapper.map(actualizado, TrasladoResponseDTO.class);
+        return mapearARespuesta(actualizado);
     }
 
     @Override
@@ -85,7 +110,7 @@ public class TrasladoServiceImpl implements TrasladoService {
         Traslado entity = trasladoRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Traslado no encontrado con id: " + id));
         entity.setEstado(estado);
-        return modelMapper.map(trasladoRepository.save(entity), TrasladoResponseDTO.class);
+        return mapearARespuesta(trasladoRepository.save(entity));
     }
 
     @Override
@@ -94,5 +119,38 @@ public class TrasladoServiceImpl implements TrasladoService {
             throw new EntityNotFoundException("Traslado no encontrado con id: " + id);
         }
         trasladoRepository.deleteById(id);
+    }
+
+    private TrasladoResponseDTO mapearARespuesta(Traslado entity) {
+        TrasladoResponseDTO dto = modelMapper.map(entity, TrasladoResponseDTO.class);
+        dto.setTipoTraslado(entity.getTipoTraslado() != null ? entity.getTipoTraslado().getCodigo() : null);
+        dto.setArchivo(entity.getArchivo() != null ? entity.getArchivo().getCodigo() : null);
+        dto.setAuxiliarReferencia(entity.getAuxiliarReferencia() != null ? entity.getAuxiliarReferencia().getNombre() : null);
+        dto.setAuxiliarAmbulancia(entity.getAuxiliarAmbulancia() != null ? entity.getAuxiliarAmbulancia().getNombre() : null);
+        return dto;
+    }
+
+    private TipoTrasladoCat buscarTipoTraslado(String codigo) {
+        if (codigo == null || codigo.isEmpty()) return null;
+        return tipoTrasladoCatRepository.findByCodigo(codigo)
+                .orElseThrow(() -> new IllegalArgumentException("Tipo de traslado inválido: " + codigo));
+    }
+
+    private ArchivoCat buscarArchivo(String codigo) {
+        if (codigo == null || codigo.isEmpty()) return null;
+        return archivoCatRepository.findByCodigo(codigo)
+                .orElseThrow(() -> new IllegalArgumentException("Archivo inválido: " + codigo));
+    }
+
+    private AuxiliarReferenciaCat buscarAuxiliarReferencia(String nombre) {
+        if (nombre == null || nombre.isEmpty()) return null;
+        return auxiliarReferenciaCatRepository.findByNombre(nombre)
+                .orElseThrow(() -> new IllegalArgumentException("Auxiliar de referencia inválido: " + nombre));
+    }
+
+    private AuxiliarAmbulanciaCat buscarAuxiliarAmbulancia(String nombre) {
+        if (nombre == null || nombre.isEmpty()) return null;
+        return auxiliarAmbulanciaCatRepository.findByNombre(nombre)
+                .orElseThrow(() -> new IllegalArgumentException("Auxiliar de ambulancia inválido: " + nombre));
     }
 }

@@ -1,7 +1,9 @@
 package husj.referencia.model.entity;
 
-import husj.referencia.model.enums.Archivo;
-import husj.referencia.model.enums.TipoTraslado;
+import husj.referencia.model.entity.catalogo.ArchivoCat;
+import husj.referencia.model.entity.catalogo.AuxiliarAmbulanciaCat;
+import husj.referencia.model.entity.catalogo.AuxiliarReferenciaCat;
+import husj.referencia.model.entity.catalogo.TipoTrasladoCat;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,13 +27,15 @@ public class Traslado {
     private String nomPaciente;
     @Column(name = "DOCUMENTO", nullable = false, length = 255)
     private String documento;
-    @Column(name = "INGRESO", length = 20, unique = true)
+    @Column(name = "INGRESO", length = 20)
     private String ingreso;
     @Column(name = "EPS", nullable = false, length = 150)
     private String eps;
-    @Column(name = "TIPO_TRASLADO", nullable = false)
-    @Enumerated(EnumType.STRING)
-    private TipoTraslado tipoTraslado;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ID_TIPO_TRASLADO", nullable = false)
+    private TipoTrasladoCat tipoTraslado;
+
     @Column(name = "SERVICIO", nullable = false, length = 255)
     private String servicio;
     @Column(name = "DESTINO", nullable = false, length = 255)
@@ -40,15 +44,22 @@ public class Traslado {
     private String ciudad;
     @Column(name = "AUTORIZACION", nullable = false, length = 255)
     private String autorizacion;
-    @Column(name = "AUXILIAR_REFERENCIA", nullable = false, length = 255)
-    private String auxiliarReferencia;
-    @Column(name = "AUXILIAR_AMBULANCIA", nullable = false, length = 255)
-    private String auxiliarAmbulancia;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ID_AUXILIAR_REFERENCIA")
+    private AuxiliarReferenciaCat auxiliarReferencia;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ID_AUXILIAR_AMBULANCIA")
+    private AuxiliarAmbulanciaCat auxiliarAmbulancia;
+
     @Column(name = "MEDICAMENTOS", nullable = false, length = 255)
     private List<String> medicamentos;
-    @Column(name = "ARCHIVO", nullable = false)
-    @Enumerated(EnumType.STRING)
-    private Archivo archivo;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ID_ARCHIVO", nullable = false)
+    private ArchivoCat archivo;
+
     @Column(name = "OBSERVACIONES", columnDefinition = "TEXT")
     private String observaciones;
     @Column(name = "ESTADO", nullable = false)

@@ -1,7 +1,5 @@
 package husj.referencia.model.dto.response;
 
-import husj.referencia.model.enums.Archivo;
-import husj.referencia.model.enums.TipoTraslado;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -24,7 +22,7 @@ public class ReporteTrasladoResponseDTO {
     private String documento;
     private String ingreso;
     private String eps;
-    private TipoTraslado tipoTraslado;
+    private String tipoTraslado;
     private String servicio;
     private String destino;
     private String ciudad;
@@ -32,7 +30,7 @@ public class ReporteTrasladoResponseDTO {
     private String auxiliarReferencia;
     private String auxiliarAmbulancia;
     private List<String> medicamentos;
-    private Archivo archivo;
+    private String archivo;
     private  String observacionTraslado;
     private  String estadoTraslado;
 
